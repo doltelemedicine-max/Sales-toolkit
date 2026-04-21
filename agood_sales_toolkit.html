@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGOOD Clinic — Sales Toolkit</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #0D6B5E;
+    --teal-light: #1A9485;
+    --teal-pale: #E8F5F3;
+    --teal-mid: #C2E8E3;
+    --dark: #0F1F1C;
+    --mid: #2D4A45;
+    --muted: #5A7A75;
+    --text: #1A2E2A;
+    --bg: #F7FAF9;
+    --white: #FFFFFF;
+    --amber: #E8820C;
+    --amber-pale: #FEF3E2;
+    --red: #C0392B;
+    --red-pale: #FDECEA;
+    --border: #D0E8E4;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.65;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--dark);
+    color: white;
+    padding: 32px 24px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 180px; height: 180px;
+    background: var(--teal-light);
+    border-radius: 50%;
+    opacity: 0.15;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -20px; left: 30px;
+    width: 100px; height: 100px;
+    background: var(--teal-light);
+    border-radius: 50%;
+    opacity: 0.08;
+  }
+  .header-tag {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal-light);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    line-height: 1.2;
+    color: white;
+    margin-bottom: 6px;
+  }
+  .header-sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    font-weight: 300;
+  }
+
+  /* NAV TABS */
+  .nav-wrap {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .nav-wrap::-webkit-scrollbar { display: none; }
+  .nav {
+    display: flex;
+    padding: 0 16px;
+    gap: 2px;
+    min-width: max-content;
+  }
+  .nav-btn {
+    padding: 12px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--muted);
+    border: none;
+    background: none;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+    letter-spacing: 0.01em;
+  }
+  .nav-btn:hover { color: var(--teal); }
+  .nav-btn.active { color: var(--teal); border-bottom-color: var(--teal); }
+
+  /* PANELS */
+  .panel { display: none; padding: 20px 20px 40px; }
+  .panel.active { display: block; }
+
+  /* TYPOGRAPHY */
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--dark);
+    margin-bottom: 6px;
+    line-height: 1.25;
+  }
+  h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--teal);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 10px;
+    margin-top: 22px;
+  }
+  h3:first-of-type { margin-top: 0; }
+  p { margin-bottom: 12px; color: var(--mid); font-size: 14px; }
+  p:last-child { margin-bottom: 0; }
+
+  .section-intro {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 18px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    font-style: italic;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .card-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card p, .card li { font-size: 13.5px; }
+
+  /* TEAL ACCENT CARD */
+  .card-teal {
+    background: var(--teal-pale);
+    border-color: var(--teal-mid);
+    border-left: 3px solid var(--teal);
+  }
+  .card-teal .card-title { color: var(--teal); }
+
+  /* AMBER WARNING */
+  .card-amber {
+    background: var(--amber-pale);
+    border-color: #F5D4A0;
+    border-left: 3px solid var(--amber);
+  }
+  .card-amber .card-title { color: var(--amber); }
+
+  /* RED */
+  .card-red {
+    background: var(--red-pale);
+    border-left: 3px solid var(--red);
+    border-color: #F5C0BB;
+  }
+  .card-red .card-title { color: var(--red); }
+
+  /* SCRIPT BUBBLE */
+  .script {
+    background: var(--dark);
+    color: white;
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin: 10px 0;
+    font-size: 14px;
+    line-height: 1.7;
+    position: relative;
+  }
+  .script::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal-light);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .script em {
+    color: rgba(255,255,255,0.5);
+    font-style: normal;
+    font-size: 13px;
+  }
+  .script strong { color: #7FDDD5; font-weight: 500; }
+  .script .bm { color: #FFD080; font-style: italic; }
+
+  /* SCRIPT BRANCH */
+  .branch-wrap { margin: 10px 0; }
+  .branch-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-bottom: 6px;
+  }
+  .branch-if { background: var(--teal-pale); color: var(--teal); }
+  .branch-else { background: var(--amber-pale); color: var(--amber); }
+
+  /* STEP */
+  .step {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 16px;
+    align-items: flex-start;
+  }
+  .step-num {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    background: var(--teal);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 1px;
+  }
+  .step-body { flex: 1; }
+  .step-title { font-size: 14px; font-weight: 600; color: var(--dark); margin-bottom: 4px; }
+  .step-desc { font-size: 13.5px; color: var(--mid); }
+
+  /* PILLS ROW */
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .pill {
+    font-size: 12px;
+    padding: 4px 11px;
+    border-radius: 20px;
+    background: var(--teal-pale);
+    color: var(--teal);
+    font-weight: 500;
+    border: 1px solid var(--teal-mid);
+  }
+  .pill-no {
+    background: var(--red-pale);
+    color: var(--red);
+    border-color: #F5C0BB;
+  }
+
+  /* TWO COL */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 400px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* PAIN POINTS */
+  .pain-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+  @media (max-width: 400px) { .pain-grid { grid-template-columns: 1fr; } }
+  .pain-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+  }
+  .pain-icon { font-size: 20px; margin-bottom: 6px; }
+  .pain-title { font-size: 12px; font-weight: 600; color: var(--dark); margin-bottom: 4px; }
+  .pain-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* CHEATSHEET */
+  .cheat-section { margin-bottom: 14px; }
+  .cheat-title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 6px;
+  }
+  .cheat-item {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    margin-bottom: 5px;
+    font-size: 13px;
+    color: var(--mid);
+  }
+  .cheat-dot {
+    width: 6px; height: 6px;
+    min-width: 6px;
+    background: var(--teal);
+    border-radius: 50%;
+    margin-top: 7px;
+  }
+  .cheat-dot-no { background: var(--red); }
+
+  /* STAT ROW */
+  .stat-row { display: flex; gap: 10px; margin: 12px 0; }
+  .stat {
+    flex: 1;
+    background: var(--teal);
+    color: white;
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    text-align: center;
+  }
+  .stat-val { font-family: 'DM Serif Display', serif; font-size: 22px; }
+  .stat-label { font-size: 11px; opacity: 0.75; margin-top: 2px; }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 18px 0;
+  }
+
+  /* OBJECTION */
+  .objection {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  .obj-q {
+    padding: 13px 16px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--dark);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+  }
+  .obj-q:hover { background: var(--teal-pale); }
+  .obj-q .arrow { color: var(--muted); font-size: 16px; transition: transform 0.2s; }
+  .obj-q.open .arrow { transform: rotate(180deg); }
+  .obj-a {
+    display: none;
+    padding: 0 16px 14px;
+    font-size: 13.5px;
+    color: var(--mid);
+    border-top: 1px solid var(--border);
+    line-height: 1.6;
+  }
+  .obj-a.show { display: block; }
+
+  /* BADGE */
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: var(--teal-pale);
+    color: var(--teal);
+    margin-bottom: 10px;
+  }
+
+  ul.clean { list-style: none; padding: 0; }
+  ul.clean li {
+    padding: 5px 0 5px 18px;
+    position: relative;
+    font-size: 13.5px;
+    color: var(--mid);
+  }
+  ul.clean li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--teal);
+    font-size: 12px;
+    top: 6px;
+  }
+
+  .highlight-box {
+    background: var(--teal);
+    color: white;
+    border-radius: var(--radius);
+    padding: 16px;
+    margin: 12px 0;
+  }
+  .highlight-box p { color: rgba(255,255,255,0.85); font-size: 14px; margin-bottom: 0; }
+  .highlight-box strong { color: white; }
+
+  .log-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .log-row:last-child { border-bottom: none; }
+  .log-field {
+    font-weight: 600;
+    color: var(--dark);
+    min-width: 120px;
+    font-size: 12px;
+  }
+  .log-desc { color: var(--muted); font-size: 12.5px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-tag">AGOOD Clinic · Sales Toolkit 2026</div>
+  <h1>Your Field Guide to Winning Panels</h1>
+  <div class="header-sub">Real Health. Real Results. Fast — Unit D-0-8, Megan Avenue 1, KL</div>
+</div>
+
+<div class="nav-wrap">
+  <div class="nav">
+    <button class="nav-btn active" onclick="show('mindset')">Mindset</button>
+    <button class="nav-btn" onclick="show('prep')">Before You Go</button>
+    <button class="nav-btn" onclick="show('reception')">The Receptionist</button>
+    <button class="nav-btn" onclick="show('hr')">The HR Conversation</button>
+    <button class="nav-btn" onclick="show('objections')">Objections</button>
+    <button class="nav-btn" onclick="show('followup')">Follow Up</button>
+    <button class="nav-btn" onclick="show('cheatsheet')">Cheat Sheet</button>
+  </div>
+</div>
+
+<!-- ═══ MINDSET ═══ -->
+<div id="panel-mindset" class="panel active">
+  <h2>Why this works</h2>
+  <p class="section-intro">Before any script, understand the philosophy behind it. This is what separates someone who gets doors opened from someone who gets doors closed.</p>
+
+  <h3>The two problems you're solving</h3>
+  <div class="two-col">
+    <div class="card card-teal">
+      <div class="card-title">🔍 Problem 1</div>
+      <p>Most companies in this building have <strong>no idea AGOOD Clinic exists</strong> — despite being in the same complex for over a year. You are creating awareness, not selling.</p>
+    </div>
+    <div class="card card-amber">
+      <div class="card-title">💎 Problem 2</div>
+      <p>Those who've seen the setup think it's <strong>too premium, too expensive</strong>. The look creates a false impression. Your job is to correct it — with facts.</p>
+    </div>
+  </div>
+
+  <h3>The four pain points HR feels every day</h3>
+  <p>These are from our own profile. Know these cold — this is your empathy toolkit.</p>
+  <div class="pain-grid">
+    <div class="pain-card">
+      <div class="pain-icon">⏳</div>
+      <div class="pain-title">Staff delay treatment</div>
+      <div class="pain-desc">Pay first, claim later — so they wait until it's worse. Longer MC, stronger meds, more cost.</div>
+    </div>
+    <div class="pain-card">
+      <div class="pain-icon">🚗</div>
+      <div class="pain-title">Travel kills productivity</div>
+      <div class="pain-desc">A 30-min clinic trip becomes 3 hours. Lost output doesn't appear on any medical bill.</div>
+    </div>
+    <div class="pain-card">
+      <div class="pain-icon">📋</div>
+      <div class="pain-title">Claims = admin nightmare</div>
+      <div class="pain-desc">HR chases receipts, processes reimbursements, resolves disputes. One by one. Every single time.</div>
+    </div>
+    <div class="pain-card">
+      <div class="pain-icon">📈</div>
+      <div class="pain-title">Medical spend is invisible</div>
+      <div class="pain-desc">No visibility, no control. Finance can't forecast. HR can't cap it. Costs creep up without warning.</div>
+    </div>
+  </div>
+
+  <h3>Our numbers speak</h3>
+  <div class="stat-row">
+    <div class="stat"><div class="stat-val">RM15</div><div class="stat-label">Panel consult fee</div></div>
+    <div class="stat"><div class="stat-val">5 days</div><div class="stat-label">To activation</div></div>
+    <div class="stat"><div class="stat-val">17 yrs</div><div class="stat-label">Doctor experience</div></div>
+    <div class="stat"><div class="stat-val">1 invoice</div><div class="stat-label">End of month, 30-day credit</div></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3>The golden rule</h3>
+  <div class="highlight-box">
+    <p><strong>You are not selling. You are introducing.</strong> The moment it feels like a sales pitch, the door closes. You are a neighbour in the same building, genuinely trying to help. The free BCA and RM50 blood test are not tactics — they are real value you are handing to a stranger. That energy is what makes this work.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">✅ The right attitude going in</div>
+    <ul class="clean">
+      <li>Warm smile. Unhurried. Not desperate.</li>
+      <li>You are doing them a favour by introducing yourself</li>
+      <li>If they're busy, you respect that immediately and leave a pamphlet</li>
+      <li>You remember names and faces — this builds relationship over visits</li>
+      <li>You leave every interaction with them feeling good, even if they say no</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══ BEFORE YOU GO ═══ -->
+<div id="panel-prep" class="panel">
+  <h2>Before you leave the clinic</h2>
+  <p class="section-intro">Preparation takes 5 minutes. It's the difference between looking professional and looking lost.</p>
+
+  <h3>What to carry</h3>
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-body">
+      <div class="step-title">10 pamphlets (no more)</div>
+      <div class="step-desc">Enough for the floor you're targeting. Not a stack — that looks pushy and heavy to carry.</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-body">
+      <div class="step-title">10 business cards</div>
+      <div class="step-desc">Your name, your WhatsApp, the clinic address. Simple and direct.</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-body">
+      <div class="step-title">Your phone, charged</div>
+      <div class="step-desc">You may get a number on the spot. Be ready to save it and WhatsApp immediately.</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">4</div>
+    <div class="step-body">
+      <div class="step-title">A notepad or your phone Notes app</div>
+      <div class="step-desc">Log company name, floor, who you spoke to, and their response. Do this right after you leave, not later.</div>
+    </div>
+  </div>
+
+  <h3>Target smartly</h3>
+  <div class="card card-teal">
+    <div class="card-title">🏢 Floor by floor strategy</div>
+    <p>Start at the top, work your way down. One floor per session. Don't rush — 5 quality conversations are worth more than 15 rushed ones. Once you've covered Megan Avenue 1, expand to Megan Avenue 2 next door.</p>
+  </div>
+
+  <h3>Mental preparation</h3>
+  <div class="card">
+    <div class="card-title">🧠 Remind yourself before every floor</div>
+    <ul class="clean">
+      <li>Most people will be pleasant — you're not cold calling, you're walking in with a genuine smile</li>
+      <li>A "not right now" is not a rejection — it's just timing</li>
+      <li>The receptionist is your ally, not your obstacle</li>
+      <li>You represent a clinic with a real doctor, real staff, and real value — be proud of that</li>
+    </ul>
+  </div>
+
+  <div class="card card-amber">
+    <div class="card-title">⏰ Best times to canvass</div>
+    <p>9:30am–11:30am and 2:30pm–4:30pm. Avoid Monday mornings (everyone is in meetings) and Friday afternoons (people are winding down and less receptive). Mid-week is your golden window.</p>
+  </div>
+</div>
+
+<!-- ═══ RECEPTIONIST ═══ -->
+<div id="panel-reception" class="panel">
+  <h2>The receptionist play</h2>
+  <p class="section-intro">The receptionist is not a gatekeeper to get past. They are the first relationship you build — and they will decide whether you get to the HR person or not. Treat them like a VIP.</p>
+
+  <h3>Step 1 — The warm introduction</h3>
+  <div class="script" data-label="You say">
+    "Hi! My name is [Your Name], I'm from AGOOD Clinic downstairs — Block D, Ground Floor. I'm just popping by to introduce myself and the clinic. <em>(smile, unhurried)</em>
+    <br><br>
+    We've actually been here for over a year, but I realise a lot of people in the building don't know we exist yet — so I'm going around to say hello."
+  </div>
+
+  <div class="card">
+    <div class="card-title">💡 Why this works</div>
+    <p>You've immediately framed this as awareness, not a pitch. You've shown self-awareness ("I know you might not know us"). You're not asking for anything yet — just saying hi. The pressure is zero.</p>
+  </div>
+
+  <h3>Step 2 — The BCA hook (for them personally)</h3>
+  <div class="script" data-label="You say">
+    "Actually, I wanted to share something that might be useful for you personally — and your team. We have a Body Composition Machine that costs about RM40,000–RM50,000. It tells you your muscle mass, bone density, fat levels — good fat, bad fat, dangerous fat, hydration level.
+    <br><br>
+    <strong>And it's completely free.</strong> You don't have to buy anything. No strings. Just come downstairs and use it whenever you want."
+    <br><br>
+    <em>(hand over the pamphlet)</em>
+  </div>
+
+  <div class="card card-teal">
+    <div class="card-title">🎯 Key delivery notes</div>
+    <ul class="clean">
+      <li>Pause after "RM40,000–50,000 machine" — let them feel that. Then say "free."</li>
+      <li>When you say "free" — mean it. Say it slowly. "And it is genuinely free."</li>
+      <li>Offer the pamphlet here. Something physical in their hand anchors the conversation.</li>
+    </ul>
+  </div>
+
+  <h3>Step 3 — The RM50 for 50 blood tests</h3>
+  <div class="script" data-label="You say">
+    "Oh — and one more thing. We also do RM50 for 50 blood tests. That's literally RM1 per blood test. 
+    <br><br>
+    <strong class="bm">Eh, serious ke? Mana dapat RM1 per test?</strong>
+    <br><br>
+    You really can't find that anywhere else. It's a full panel — cholesterol, sugar, liver, kidney, full blood count... everything."
+  </div>
+
+  <div class="card card-amber">
+    <div class="card-title">📌 About fasting</div>
+    <p>They will ask. Answer honestly: "Some tests require fasting, some don't. Our nurse will guide whoever comes in — it's simple, nothing scary." Don't overcomplicate it.</p>
+  </div>
+
+  <h3>Step 4 — Get the intel</h3>
+  <div class="script" data-label="You say — naturally, not formally">
+    "By the way — just so I know who to follow up with — <strong>who usually handles HR or employee health matters</strong> here? Is there a specific person I should leave a copy for?"
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔑 What you're doing here</div>
+    <p>You're getting a name and a direction. The receptionist will usually tell you. If they say "Oh that's Sarah on level 8" — you now have a named contact. If they say "actually that's me" — perfect, you're already there.</p>
+  </div>
+
+  <h3>If they're clearly too busy</h3>
+  <div class="script" data-label="Graceful exit">
+    "No worries at all — I can see you're busy. I'll leave this with you. <em>(hand pamphlet + card)</em>
+    <br><br>
+    If you or anyone wants to try the free body check or blood test, just walk in downstairs. My number's on the card — Whatsapp me anytime. Have a great day!"
+  </div>
+
+  <div class="card card-red">
+    <div class="card-title">🚫 What NOT to do</div>
+    <div class="pills">
+      <span class="pill pill-no">Don't hover or linger</span>
+      <span class="pill pill-no">Don't push for a meeting</span>
+      <span class="pill pill-no">Don't talk too fast (nervous energy)</span>
+      <span class="pill pill-no">Don't pull out multiple materials at once</span>
+      <span class="pill pill-no">Don't name-drop or oversell the doctor</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ HR CONVERSATION ═══ -->
+<div id="panel-hr" class="panel">
+  <h2>The HR conversation</h2>
+  <p class="section-intro">This is where deals are made. The key move here is to ask one qualifying question early — it tells you everything about how to position AGOOD Clinic.</p>
+
+  <h3>The intro (same warm energy)</h3>
+  <div class="script" data-label="Opening with HR">
+    "Hi [Name], my name is [Your Name], I'm from AGOOD Clinic downstairs — we're the clinic in Block D, Ground Floor of Megan Avenue 1. 
+    <br><br>
+    I just wanted to introduce myself and share a couple of things that might be useful for your team. Do you have just 2–3 minutes?"
+  </div>
+
+  <h3>The qualifying question — ask this early</h3>
+  <div class="script" data-label="The key question">
+    "By the way — just to understand your setup better — <strong>how do you currently manage healthcare for your staff?</strong>
+    <br><br>
+    Is it on an insurance panel, or is it more of a pay-and-claim arrangement?"
+  </div>
+
+  <div class="card card-teal">
+    <div class="card-title">💡 Why this question is powerful</div>
+    <p>It shows you've done this before. You're not guessing — you're qualifying. And their answer gives you the exact angle to use. There are only two paths from here.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="branch-wrap">
+    <div class="branch-label branch-if">If they say: "Insurance panel"</div>
+    <div class="script" data-label="Your response">
+      "Ah okay, perfect. We are actually in the midst of applying for insurance panel accreditation — so once we have it, I'll definitely come back and inform you.
+      <br><br>
+      In the meantime, do allow me to share our profile — because regardless of panel, we have something I think you'll find very useful for your team right now."
+      <br><br>
+      <em>(transition into the BCA and RM50 blood test as a way to get them to experience the clinic firsthand)</em>
+    </div>
+    <div class="card">
+      <div class="card-title">📌 Your move here</div>
+      <p>Don't abandon this lead. Get them to experience the clinic through the free BCA or blood test. Once their staff has been in and likes it, the conversation about panel becomes much easier later. Seed the relationship now.</p>
+    </div>
+  </div>
+
+  <div class="branch-wrap">
+    <div class="branch-label branch-else">If they say: "Pay and claim"</div>
+    <div class="script" data-label="Your response — show empathy first">
+      "Ahhh okay... <em>(slight pause, nodding)</em> Man, that's actually a lot of work for you isn't it? Every time someone gets sick — they pay, they submit a receipt, and you have to process it individually. One by one.
+      <br><br>
+      Multiply that by [X] staff and it becomes a lot of admin just to manage something as basic as a clinic visit."
+    </div>
+    <div class="script" data-label="Then pivot to the solution">
+      "So here's what we offer — and it's very straightforward.
+      <br><br>
+      Your staff comes to us. Consultation is <strong>RM15</strong> — that's the cheapest panel rate you'll find in the KLCC area. No upfront payment from your staff.
+      <br><br>
+      And at the end of the month, we send <strong>one invoice to your company</strong>. That's it. You process one payment instead of processing twenty individual claims.
+      <br><br>
+      You also get to <strong>set the limits</strong> — how much coverage per visit, when to call HR for approval, what's included. Full control on your end."
+    </div>
+  </div>
+
+  <h3>After the pitch — share the profile</h3>
+  <div class="script" data-label="Transition">
+    "I have our corporate profile here — I'll send it to you via WhatsApp and email. Which do you prefer? Or both?
+    <br><br>
+    It covers our services, pricing, the panelship model, and how the activation works. We can get you up and running in <strong>5 working days</strong>."
+  </div>
+
+  <div class="card card-teal">
+    <div class="card-title">🤝 Key things to emphasise</div>
+    <ul class="clean">
+      <li>RM15 consultation — cheapest in the KLCC area</li>
+      <li>No upfront payment by employee — cashless for staff</li>
+      <li>One invoice, 30-day credit — zero admin burden</li>
+      <li>They control the spending limits — they're in charge</li>
+      <li>5 days to activate — no long drawn-out process</li>
+      <li>Doctor with 17 years experience — credibility, not just cheap</li>
+    </ul>
+  </div>
+
+  <h3>The "it looks expensive" perception</h3>
+  <div class="script" data-label="If they hint at premium pricing">
+    "I totally understand — honestly when people see our setup, the first thought is 'this must be expensive.' The renovation does look very premium.
+    <br><br>
+    But that's actually the point — we wanted staff to feel comfortable coming in, not feel like they're at a stressful clinic.
+    <br><br>
+    The pricing is genuinely very reasonable. RM15 consultation. And most treatment fees include the consultation — so there's no hidden double-charging."
+  </div>
+</div>
+
+<!-- ═══ OBJECTIONS ═══ -->
+<div id="panel-objections" class="panel">
+  <h2>Handling objections</h2>
+  <p class="section-intro">Most objections are not rejections — they're questions in disguise. Stay calm, empathise first, then respond. Tap each one to see how to handle it.</p>
+
+  <div class="objection">
+    <div class="obj-q" onclick="toggleObj(this)">"We already have a clinic / panel." <span class="arrow">▾</span></div>
+    <div class="obj-a">
+      <div class="script" data-label="Response">
+        "Oh that's great — which clinic, if you don't mind me asking? <em>(listen, nod)</em>
+        <br><br>
+        The reason I ask is — we're actually in the same building as you. So for anything urgent or day-to-day, your staff doesn't need to travel at all. Even if we're your secondary panel, it means less lost productivity for small things like a fever or MC.
+        <br><br>
+        Would it be okay if I left our profile with you? Just something to keep on file."
+      </div>
+    </div>
+  </div>
+
+  <div class="objection">
+    <div class="obj-q" onclick="toggleObj(this)">"I need to check with management / get approval." <span class="arrow">▾</span></div>
+    <div class="obj-a">
+      <div class="script" data-label="Response">
+        "Of course — and I appreciate that. I wouldn't expect you to decide right now.
+        <br><br>
+        Can I send you our profile so you have something concrete to share with them? I'll send it to your WhatsApp and email — whichever is easier.
+        <br><br>
+        And if it helps, I'm happy to come in and do a short 10-minute walkthrough with your team or management whenever suits. No pressure at all."
+      </div>
+    </div>
+  </div>
+
+  <div class="objection">
+    <div class="obj-q" onclick="toggleObj(this)">"We're too busy right now." <span class="arrow">▾</span></div>
+    <div class="obj-a">
+      <div class="script" data-label="Response">
+        "No worries at all — I completely understand.
+        <br><br>
+        I'll leave this pamphlet with you. And if you'd like, I can WhatsApp you the profile when it's a quieter time — maybe later this week?
+        <br><br>
+        What's the best way to reach you?"
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin-top:10px;padding:0 4px">Get a number or email. A WhatsApp sent later keeps the door open without pressuring them now.</p>
+    </div>
+  </div>
+
+  <div class="objection">
+    <div class="obj-q" onclick="toggleObj(this)">"The place looks expensive lah." <span class="arrow">▾</span></div>
+    <div class="obj-a">
+      <div class="script" data-label="Response">
+        "<span class="bm">Haha, ramai cakap macam tu!</span> I totally get it — the design is very modern. But honestly, consultation is RM15. We wanted the space to feel welcoming so staff actually want to go to the clinic instead of avoiding it.
+        <br><br>
+        Cheapest panel rate in the area. And the treatment fees include consultation — no extra charges on top."
+      </div>
+    </div>
+  </div>
+
+  <div class="objection">
+    <div class="obj-q" onclick="toggleObj(this)">"Do you take insurance?" <span class="arrow">▾</span></div>
+    <div class="obj-a">
+      <div class="script" data-label="Response">
+        "We're currently in the process of applying for insurance panel accreditation — so watch this space.
+        <br><br>
+        Right now we operate as a direct corporate panel — your company pays one invoice monthly, no insurance involvement. For a lot of companies, this is actually cleaner and faster than waiting for insurance claims to process.
+        <br><br>
+        But once we're on panels, I'll reach out to you first."
+      </div>
+    </div>
+  </div>
+
+  <div class="objection">
+    <div class="obj-q" onclick="toggleObj(this)">"How do we know the doctor is good?" <span class="arrow">▾</span></div>
+    <div class="obj-a">
+      <div class="script" data-label="Response">
+        "Totally fair to ask. Our doctor has 17 years of clinical experience. We also have a registered staff nurse — trained in both Malaysia and Singapore — and a certified dietician with a degree in dietetics.
+        <br><br>
+        Honestly, the best way is to experience it yourself. Come down for the free body composition check — takes 10 minutes, and you'll see the facility and meet the team. Then you can make your own call."
+      </div>
+    </div>
+  </div>
+
+  <div class="objection">
+    <div class="obj-q" onclick="toggleObj(this)">"What happens for big medical issues?" <span class="arrow">▾</span></div>
+    <div class="obj-a">
+      <div class="script" data-label="Response">
+        "Great question. We handle everything that doesn't need hospitalisation — GP visits, diagnostics, minor procedures, urgent care like high fever or cuts. If something needs hospital, we stabilise the patient and refer them directly.
+        <br><br>
+        Think of us as the first line — keeping small things from becoming big things. Most sick days are from common illnesses that we handle easily."
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FOLLOW UP ═══ -->
+<div id="panel-followup" class="panel">
+  <h2>After the visit</h2>
+  <p class="section-intro">What you do in the 24 hours after a conversation determines whether it becomes a deal or a dead lead.</p>
+
+  <h3>Log it immediately (within 30 minutes)</h3>
+  <div class="card">
+    <div class="card-title">📝 What to record after each company visit</div>
+    <div class="log-row"><div class="log-field">Company name</div><div class="log-desc">Full name + floor number</div></div>
+    <div class="log-row"><div class="log-field">Who you spoke to</div><div class="log-desc">Receptionist + HR name if you got it</div></div>
+    <div class="log-row"><div class="log-field">Their current setup</div><div class="log-desc">Insurance panel / pay & claim / unknown</div></div>
+    <div class="log-row"><div class="log-field">Reaction / interest</div><div class="log-desc">Warm / neutral / not now / not interested</div></div>
+    <div class="log-row"><div class="log-field">Next action</div><div class="log-desc">Send profile / follow up in 1 week / revisit next month</div></div>
+    <div class="log-row"><div class="log-field">Contact info</div><div class="log-desc">WhatsApp number or email if you got it</div></div>
+    <div class="log-row"><div class="log-field">Date</div><div class="log-desc">So you know when to follow up</div></div>
+  </div>
+
+  <h3>Same-day WhatsApp (if you got a number)</h3>
+  <div class="script" data-label="WhatsApp message — warm, not formal">
+    "Hi [Name]! This is [Your Name] from AGOOD Clinic — we met earlier today at your office 😊
+    <br><br>
+    As promised, I'm sending over our corporate profile. Have a read when you get a chance — and if you have any questions, just drop me a message here anytime.
+    <br><br>
+    Also, the free body composition check is open anytime — just walk in to Block D, Ground Floor. No appointment needed!"
+    <br><br>
+    <em>(attach profile PDF)</em>
+  </div>
+
+  <div class="card card-teal">
+    <div class="card-title">💬 WhatsApp tone</div>
+    <p>Keep it human. One or two short paragraphs. Don't paste a wall of text. The profile attachment does the heavy lifting — you just need to be warm and remind them who you are.</p>
+  </div>
+
+  <h3>Follow-up if no response (Day 4–5)</h3>
+  <div class="script" data-label="Second touch WhatsApp">
+    "Hi [Name], just checking in — did you get a chance to look at the profile I sent?
+    <br><br>
+    No rush at all, just wanted to make sure it came through okay. Happy to answer any questions or arrange a quick walkthrough of the clinic whenever suits you 🙂"
+  </div>
+
+  <h3>When they visit the clinic</h3>
+  <div class="card card-teal">
+    <div class="card-title">🏥 When their staff comes in for BCA or blood test</div>
+    <ul class="clean">
+      <li>Welcome them — note which company they're from in the register</li>
+      <li>Blood test results — staff must come back to see the Doctor. This creates a natural follow-up visit.</li>
+      <li>After the visit — WhatsApp HR or the contact person: "Your team came in today! Hope it was useful — feel free to reach out if you have any questions."</li>
+      <li>This is your strongest signal to move them to the profile / panelship stage</li>
+    </ul>
+  </div>
+
+  <h3>Email follow-up (for companies that prefer formal)</h3>
+  <div class="script" data-label="Email — subject: AGOOD Clinic | Corporate Panel Introduction">
+    "Dear [Name],
+    <br><br>
+    It was a pleasure meeting you today. As discussed, I've attached our Corporate Panelship Profile for your review.
+    <br><br>
+    AGOOD Clinic is located within Megan Avenue 1 — meaning your employees can access healthcare without travel time or lost productivity. Key points:
+    <br><br>
+    • Panel consultation: RM15 (inclusive of treatment)<br>
+    • No upfront payment by employees<br>
+    • One monthly invoice, 30-day credit<br>
+    • Activation in 5 working days
+    <br><br>
+    I'd be happy to arrange a brief walkthrough or answer any questions at your convenience.
+    <br><br>
+    Warm regards,<br>
+    [Your Name]<br>
+    AGOOD Clinic | +60 [number]"
+  </div>
+</div>
+
+<!-- ═══ CHEAT SHEET ═══ -->
+<div id="panel-cheatsheet" class="panel">
+  <h2>Quick reference</h2>
+  <p class="section-intro">Screenshot this. Read it before you leave the clinic. This is the one-page you always have with you.</p>
+
+  <div class="card card-teal">
+    <div class="cheat-section">
+      <div class="cheat-title">🎒 What to bring</div>
+      <div class="cheat-item"><div class="cheat-dot"></div><span>10 pamphlets, 10 business cards</span></div>
+      <div class="cheat-item"><div class="cheat-dot"></div><span>Phone charged, WhatsApp ready</span></div>
+      <div class="cheat-item"><div class="cheat-dot"></div><span>Notes app open to log after each company</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="cheat-section">
+      <div class="cheat-title">💬 The conversation flow</div>
+      <div class="cheat-item"><div class="cheat-dot"></div><span>Intro yourself warmly to receptionist</span></div>
+      <div class="cheat-item"><div class="cheat-dot"></div><span>Hook: free BCA (RM40–50k machine, no charge)</span></div>
+      <div class="cheat-item"><div class="cheat-dot"></div><span>Hook 2: RM50 for 50 blood tests = RM1/test</span></div>
+      <div class="cheat-item"><div class="cheat-dot"></div><span>Ask: "Who handles HR / staff health here?"</span></div>
+      <div class="cheat-item"><div class="cheat-dot"></div><span>With HR: Ask insurance panel or pay & claim?</span></div>
+      <div class="cheat-item"><div class="cheat-dot"></div><span>Insurance panel → stay warm, seed for later</span></div>
+      <div class="cheat-item"><div class="cheat-dot"></div><span>Pay & claim → empathise on admin pain → one invoice pitch</span></div>
+      <div class="cheat-item"><div class="cheat-dot"></div><span>Send profile via WA + email same day</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="cheat-section">
+      <div class="cheat-title">🔑 Key numbers to know by heart</div>
+      <div class="cheat-item"><div class="cheat-dot"></div><span><strong>RM15</strong> — panel consultation fee</span></div>
+      <div class="cheat-item"><div class="cheat-dot"></div><span><strong>RM35</strong> — walk-in (B2C) consultation</span></div>
+      <div class="cheat-item"><div class="cheat-dot"></div><span><strong>RM50 for 50</strong> blood tests = RM1 per test</span></div>
+      <div class="cheat-item"><div class="cheat-dot"></div><span><strong>FREE</strong> — body composition analysis (RM40–50k machine)</span></div>
+      <div class="cheat-item"><div class="cheat-dot"></div><span><strong>5 working days</strong> — to activate panel</span></div>
+      <div class="cheat-item"><div class="cheat-dot"></div><span><strong>30-day credit</strong> — on monthly invoice</span></div>
+      <div class="cheat-item"><div class="cheat-dot"></div><span><strong>17 years</strong> — doctor's experience</span></div>
+      <div class="cheat-item"><div class="cheat-dot"></div><span><strong>1 invoice</strong> — per month, all staff combined</span></div>
+    </div>
+  </div>
+
+  <div class="card card-red">
+    <div class="cheat-section">
+      <div class="cheat-title">🚫 Never do this</div>
+      <div class="cheat-item"><div class="cheat-dot cheat-dot-no"></div><span>Don't call ahead for first visit — just walk in</span></div>
+      <div class="cheat-item"><div class="cheat-dot cheat-dot-no"></div><span>Don't push or linger if they're busy</span></div>
+      <div class="cheat-item"><div class="cheat-dot cheat-dot-no"></div><span>Don't make it sound like a sales pitch</span></div>
+      <div class="cheat-item"><div class="cheat-dot cheat-dot-no"></div><span>Don't walk in without a smile and calm energy</span></div>
+      <div class="cheat-item"><div class="cheat-dot cheat-dot-no"></div><span>Don't forget to log the visit — memory is not a CRM</span></div>
+      <div class="cheat-item"><div class="cheat-dot cheat-dot-no"></div><span>Don't send a cold, formal WhatsApp — be human</span></div>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <p><strong>The signature is not the goal. The relationship is.</strong> We get paid when their staff uses the clinic — so every visit by their team is a win. Be the person they're glad to hear from, not the sales person they're avoiding.</p>
+  </div>
+
+  <div style="text-align:center;margin-top:24px;padding:16px;background:var(--white);border:1px solid var(--border);border-radius:var(--radius);">
+    <div style="font-size:12px;color:var(--muted);margin-bottom:4px;">AGOOD Clinic · Megan Avenue 1, Block D, Ground Floor</div>
+    <div style="font-size:13px;font-weight:600;color:var(--teal);">agood-clinic.com</div>
+    <div style="font-size:12px;color:var(--muted);margin-top:4px;">Real Health. Real Results. Fast.</div>
+  </div>
+</div>
+
+<script>
+function show(tab) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + tab).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleObj(el) {
+  const answer = el.nextElementSibling;
+  const isOpen = answer.classList.contains('show');
+  document.querySelectorAll('.obj-a').forEach(a => a.classList.remove('show'));
+  document.querySelectorAll('.obj-q').forEach(q => q.classList.remove('open'));
+  if (!isOpen) {
+    answer.classList.add('show');
+    el.classList.add('open');
+  }
+}
+</script>
+</body>
+</html>
